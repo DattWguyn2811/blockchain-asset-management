@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển nhượng Tài sản - Asset Management DApp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">🏠 AssetChain</a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="register.html">Đăng ký</a></li>
+                        <li><a href="verify.html">Xác minh</a></li>
+                        <li><a href="transfer.html" class="active">Chuyển nhượng</a></li>
+                    </ul>
+                </nav>
+                <div class="wallet-info">
+                    <span class="wallet-address"></span>
+                    <button id="connectWalletBtn" class="btn btn-primary connect-wallet-btn">Kết nối ví</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Alert Message -->
+            <div id="alert-message" class="alert"></div>
+            
+            <!-- Loading Spinner -->
+            <div id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Đang xử lý...</p>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>🔄 Chuyển nhượng Tài sản</h1>
+                <p>Chuyển quyền sở hữu tài sản cho người khác một cách an toàn và minh bạch</p>
+            </div>
+
+            <!-- Asset Preview (if loaded from URL) -->
+            <div id="assetPreview" style="display: none;"></div>
+
+            <!-- Transfer Form -->
+            <div class="card">
+                <h2>📝 Thông tin Chuyển nhượng</h2>
+                <form id="transferForm">
+                    <!-- Asset ID -->
+                    <div class="form-group">
+                        <label for="transferAssetId">
+                            ID Tài sản <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            id="transferAssetId" 
+                            class="form-control" 
+                            placeholder="Nhập ID của tài sản muốn chuyển"
+                            required
+                            min="1"
+                        >
+                        <small class="form-help" id="assetIdHelp">
+                            Bạn phải là chủ sở hữu của tài sản này
+                        </small>
+                    </div>
+
+                    <!-- New Owner Address -->
+                    <div class="form-group">
+                        <label for="newOwner">
+                            Địa chỉ Người nhận <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="newOwner" 
+                            class="form-control" 
+                            placeholder="0x..."
+                            required
+                        >
+                        <div id="addressFeedback" class="feedback"></div>
+                        <small class="form-help">
+                            Nhập địa chỉ Ethereum của người nhận
+                        </small>
+                    </div>
+
+                    <!-- Transfer Note -->
+                    <div class="form-group">
+                        <label for="transferNote">
+                            Ghi chú
+                        </label>
+                        <textarea 
+                            id="transferNote" 
+                            class="form-control" 
+                            placeholder="Lý do chuyển nhượng: bán, tặng, thừa kế..."
+                        ></textarea>
+                        <small class="form-help">
+                            Ghi chú sẽ được lưu vào lịch sử chuyển nhượng
+                        </small>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            🔄 Chuyển nhượng
+                        </button>
+                        <button type="button" id="viewHistoryBtn" class="btn btn-secondary">
+                            📜 Xem Lịch sử
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Transfer Result -->
+            <div id="transferResult" style="display: none;"></div>
+
+            <!-- Instructions -->
+            <div class="card">
+                <h2>📌 Hướng dẫn</h2>
+                <ol style="line-height: 2; padding-left: 1.5rem;">
+                    <li>Kết nối ví MetaMask (phải là chủ sở hữu tài sản)</li>
+                    <li>Nhập Asset ID của tài sản muốn chuyển</li>
+                    <li>Nhập địa chỉ Ethereum của người nhận</li>
+                    <li>Thêm ghi chú về lý do chuyển nhượng (tùy chọn)</li>
+                    <li>Nhấn "Chuyển nhượng" và xác nhận trong MetaMask</li>
+                    <li>Chờ transaction được confirm trên blockchain</li>
+                </ol>
+
+                <div class="alert alert-info" style="display: block; margin-top: 1rem;">
+                    <strong>⚠️ Lưu ý Quan trọng:</strong><br>
+                    - Chỉ chủ sở hữu hiện tại mới có thể chuyển nhượng tài sản<br>
+                    - Không thể chuyển tài sản cho chính mình<br>
+                    - Không thể chuyển tài sản đã bị vô hiệu hóa<br>
+                    - Sau khi chuyển nhượng, bạn sẽ không còn quyền sở hữu<br>
+                    - Transaction không thể hoàn tác sau khi đã confirm<br>
+                    - Lịch sử chuyển nhượng sẽ được lưu trữ vĩnh viễn
+                </div>
+
+                <div class="info-grid" style="margin-top: 1.5rem;">
+                    <div class="info-item">
+                        <label>✅ Kiểm tra trước khi chuyển</label>
+                        <span>Đảm bảo địa chỉ người nhận chính xác. Transaction không thể hoàn tác!</span>
+                    </div>
+                    <div class="info-item">
+                        <label>⏱️ Thời gian xử lý</label>
+                        <span>Transaction thường mất 15-30 giây để được confirm trên testnet</span>
+                    </div>
+                    <div class="info-item">
+                        <label>💰 Gas Fee</label>
+                        <span>Người chuyển nhượng (bạn) sẽ trả phí gas cho transaction</span>
+                    </div>
+                    <div class="info-item">
+                        <label>📜 Lịch sử</label>
+                        <span>Mọi giao dịch chuyển nhượng đều được ghi lại và công khai</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeHistoryModal()">&times;</span>
+            <div id="historyContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Asset Management DApp</p>
+            <p>Dự án Blockchain - Trường Đại học Công nghệ Thông tin (UIT)</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3-provider.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ipfs-service.js"></script>
+    <script src="js/transfer.js"></script>
+</body>
+</html>
+

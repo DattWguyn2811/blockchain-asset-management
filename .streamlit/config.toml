@@ -1,0 +1,10 @@
+[theme]
+base="dark"
+primaryColor="#5fc4db"
+backgroundColor="#0a0a0a"
+secondaryBackgroundColor="#1a1a1a"
+textColor="#ffffff"
+
+[client]
+# Force dark mode only
+showToolbar=true

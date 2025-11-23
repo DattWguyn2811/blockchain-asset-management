@@ -1,0 +1,44 @@
+name: blockchain-asset-management
+
+# Plugins
+plugins:
+  - name: vyper
+  - name: alchemy
+  - name: etherscan
+
+# Default network
+default_ecosystem: ethereum
+
+# Networks configuration
+ethereum:
+  default_network: sepolia
+  sepolia:
+    default_provider: alchemy
+  mainnet:
+    default_provider: alchemy
+
+# Vyper compiler settings
+vyper:
+  version: 0.3.10
+  evm_version: paris
+
+# Compiler settings
+compile:
+  exclude:
+    - "**/node_modules"
+    - "**/test"
+    - "**/__pycache__"
+
+# Testing configuration
+test:
+  mnemonic: test test test test test test test test test test test junk
+  number_of_accounts: 10
+  balance: 100 ether
+  disconnect_providers_after: true
+
+# Dependencies (if needed)
+dependencies:
+  - name: snekmate
+    github: pcaversaccio/snekmate
+    version: 0.0.5
+

@@ -1,0 +1,29 @@
+# Blockchain Asset Management - Python Dependencies
+
+# Web Framework
+streamlit>=1.28.0
+
+# Blockchain & Web3
+web3>=6.11.0
+eth-account>=0.10.0
+eth-ape>=0.7.0
+
+# Vyper Compiler
+vyper>=0.3.10
+
+# Ape Framework & Plugins
+eth-ape>=0.7.0
+ape-vyper>=0.7.0
+ape-alchemy>=0.7.0
+ape-etherscan>=0.7.0
+
+# IPFS & File Handling
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Data Processing
+pandas>=2.1.0
+
+# Utils
+python-dateutil>=2.8.2
+

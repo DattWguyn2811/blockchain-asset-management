@@ -1,0 +1,17 @@
+{
+  "network": "sepolia",
+  "rpc_url": "https://eth-sepolia.g.alchemy.com/v2/sv1reck02UlfOBtN2uvRC",
+  "chain_id": 11155111,
+  "contracts": {
+    "AssetManagement": {
+      "address": "0x8Bf7565e5dEf30048F540757e596f4fa3cf303a0"
+    },
+    "AssetNFT": {
+      "address": "0x2786c09e0654881765f159ca651a4938B49840FB"
+    }
+  },
+  "ipfs": {
+    "gateway": "https://gateway.pinata.cloud/ipfs/"
+  }
+}
+

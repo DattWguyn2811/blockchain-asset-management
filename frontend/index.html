@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management DApp - Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">🏠 AssetChain</a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="register.html">Đăng ký</a></li>
+                        <li><a href="verify.html">Xác minh</a></li>
+                        <li><a href="transfer.html">Chuyển nhượng</a></li>
+                    </ul>
+                </nav>
+                <div class="wallet-info">
+                    <span class="wallet-address"></span>
+                    <button id="connectWalletBtn" class="btn btn-primary connect-wallet-btn">Kết nối ví</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Alert Message -->
+            <div id="alert-message" class="alert"></div>
+
+            <!-- Hero Section -->
+            <div class="page-header">
+                <h1>🔐 Hệ thống Quản lý Tài sản trên Blockchain</h1>
+                <p>Đăng ký, xác minh và quản lý tài sản cá nhân một cách minh bạch và an toàn</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="assets-grid">
+                <div class="asset-item">
+                    <h4>🆕 Đăng ký Tài sản</h4>
+                    <p>Đăng ký tài sản mới với thông tin chi tiết và lưu trữ chứng từ trên IPFS</p>
+                    <a href="register.html" class="btn btn-primary btn-sm">Đăng ký ngay</a>
+                </div>
+
+                <div class="asset-item">
+                    <h4>✅ Xác minh Quyền sở hữu</h4>
+                    <p>Tra cứu và xác minh thông tin tài sản, chủ sở hữu trên blockchain</p>
+                    <a href="verify.html" class="btn btn-primary btn-sm">Xác minh</a>
+                </div>
+
+                <div class="asset-item">
+                    <h4>🔄 Chuyển nhượng Tài sản</h4>
+                    <p>Chuyển quyền sở hữu tài sản cho người khác một cách an toàn</p>
+                    <a href="transfer.html" class="btn btn-primary btn-sm">Chuyển nhượng</a>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="card mt-4">
+                <h2>📖 Giới thiệu</h2>
+                <p>
+                    Asset Management DApp là một ứng dụng phi tập trung (DApp) được xây dựng trên blockchain Ethereum,
+                    cho phép người dùng quản lý tài sản cá nhân một cách minh bạch và an toàn.
+                </p>
+                <p class="mt-2">
+                    Hệ thống sử dụng Smart Contract để lưu trữ thông tin tài sản trên blockchain, 
+                    kết hợp với IPFS để lưu trữ tài liệu và chứng từ một cách phi tập trung.
+                </p>
+                
+                <h3 class="mt-4 mb-2">✨ Tính năng chính:</h3>
+                <ul style="list-style-position: inside; line-height: 2;">
+                    <li>✅ Đăng ký tài sản với thông tin chi tiết và tài liệu đính kèm</li>
+                    <li>✅ Xác minh quyền sở hữu công khai và minh bạch</li>
+                    <li>✅ Chuyển nhượng tài sản với lịch sử đầy đủ</li>
+                    <li>✅ Lưu trữ phi tập trung trên IPFS</li>
+                    <li>✅ NFT đại diện cho mỗi tài sản</li>
+                </ul>
+            </div>
+
+            <!-- How to Use -->
+            <div class="card">
+                <h2>🚀 Hướng dẫn sử dụng</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>1️⃣ Cài đặt MetaMask</label>
+                        <span>Cài đặt ví MetaMask và kết nối với Sepolia testnet</span>
+                    </div>
+                    <div class="info-item">
+                        <label>2️⃣ Lấy Test ETH</label>
+                        <span>Nhận test ETH từ faucet để thực hiện giao dịch</span>
+                    </div>
+                    <div class="info-item">
+                        <label>3️⃣ Kết nối Ví</label>
+                        <span>Nhấn "Kết nối ví" ở góc trên phải</span>
+                    </div>
+                    <div class="info-item">
+                        <label>4️⃣ Bắt đầu sử dụng</label>
+                        <span>Đăng ký, xác minh hoặc chuyển nhượng tài sản</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="card">
+                <h2>📊 Thống kê hệ thống</h2>
+                <div id="stats" class="info-grid">
+                    <div class="info-item">
+                        <label>Tổng số tài sản</label>
+                        <span id="totalAssets">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Network</label>
+                        <span id="currentNetwork">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Contract Address</label>
+                        <span id="contractAddress" style="font-size: 0.75rem;">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card text-center">
+                <h2>⚡ Thao tác nhanh</h2>
+                <div class="action-buttons" style="justify-content: center;">
+                    <a href="register.html" class="btn btn-primary">Đăng ký tài sản mới</a>
+                    <a href="verify.html" class="btn btn-secondary">Xác minh tài sản</a>
+                    <button onclick="viewMyAssets()" class="btn btn-success" id="myAssetsBtn">Tài sản của tôi</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Asset Management DApp</p>
+            <p>Dự án Blockchain - Trường Đại học Công nghệ Thông tin (UIT)</p>
+            <p>Built with ❤️ using Ethereum, Solidity, IPFS & Web3</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3-provider.js"></script>
+    <script src="js/ipfs-service.js"></script>
+    
+    <script>
+        // Load stats when page loads
+        async function loadStats() {
+            try {
+                if (!assetManagementContract) {
+                    // Try to connect without popup
+                    if (typeof window.ethereum !== 'undefined' && window.ethereum.selectedAddress) {
+                        await connectWallet();
+                    }
+                }
+                
+                if (assetManagementContract) {
+                    const totalAssets = await assetManagementContract.totalAssets();
+                    document.getElementById('totalAssets').textContent = totalAssets.toString();
+                }
+                
+                const network = CONFIG.CURRENT_NETWORK;
+                document.getElementById('currentNetwork').textContent = network;
+                document.getElementById('contractAddress').textContent = CONFIG.CONTRACTS.ASSET_MANAGEMENT;
+                
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        function viewMyAssets() {
+            if (!currentAccount) {
+                showError('Vui lòng kết nối ví trước');
+                return;
+            }
+            window.location.href = `verify.html?owner=${currentAccount}`;
+        }
+        
+        // Load stats on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(loadStats, 500);
+            
+            const connectBtn = document.getElementById('connectWalletBtn');
+            if (connectBtn) {
+                connectBtn.addEventListener('click', async () => {
+                    await connectWallet();
+                    await loadStats();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

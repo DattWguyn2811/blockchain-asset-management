@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác minh Tài sản - Asset Management DApp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">🏠 AssetChain</a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="register.html">Đăng ký</a></li>
+                        <li><a href="verify.html" class="active">Xác minh</a></li>
+                        <li><a href="transfer.html">Chuyển nhượng</a></li>
+                    </ul>
+                </nav>
+                <div class="wallet-info">
+                    <span class="wallet-address"></span>
+                    <button id="connectWalletBtn" class="btn btn-primary connect-wallet-btn">Kết nối ví</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Alert Message -->
+            <div id="alert-message" class="alert"></div>
+            
+            <!-- Loading Spinner -->
+            <div id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Đang xử lý...</p>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Xác minh Tài sản</h1>
+                <p>Tra cứu và xác minh thông tin tài sản, quyền sở hữu trên blockchain</p>
+            </div>
+
+            <!-- Verify by Asset ID -->
+            <div class="card">
+                <h2>Tra cứu theo Asset ID</h2>
+                <form id="verifyForm">
+                    <div class="form-group">
+                        <label for="verifyAssetId">Nhập Asset ID</label>
+                        <input 
+                            type="number" 
+                            id="verifyAssetId" 
+                            class="form-control" 
+                            placeholder="Nhập ID của tài sản cần xác minh"
+                            required
+                            min="1"
+                        >
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        🔍 Xác minh
+                    </button>
+                </form>
+            </div>
+
+            <!-- Verify Result -->
+            <div id="verifyResult" style="display: none;"></div>
+
+            <!-- Transfer History -->
+            <div id="transferHistory" style="display: none;"></div>
+
+            <!-- Search by Owner -->
+            <div class="card">
+                <h2>Tra cứu theo Chủ sở hữu</h2>
+                <form id="ownerAssetsForm">
+                    <div class="form-group">
+                        <label for="ownerAddress">Địa chỉ Chủ sở hữu</label>
+                        <input 
+                            type="text" 
+                            id="ownerAddress" 
+                            class="form-control" 
+                            placeholder="0x... (để trống để xem tài sản của bạn)"
+                        >
+                        <small class="form-help">
+                            Nhập địa chỉ Ethereum hoặc để trống để xem tài sản của bạn
+                        </small>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        Xem Danh sách Tài sản
+                    </button>
+                </form>
+            </div>
+
+            <!-- Owner Assets Result -->
+            <div id="ownerAssetsResult" style="display: none;"></div>
+
+            <!-- Instructions -->
+            <div class="card">
+                <h2>📌 Hướng dẫn</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Xác minh theo ID</label>
+                        <span>Nhập Asset ID để xem thông tin chi tiết, chủ sở hữu, và lịch sử</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Tra cứu theo Owner</label>
+                        <span>Xem tất cả tài sản thuộc về một địa chỉ cụ thể</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Lịch sử Chuyển nhượng</label>
+                        <span>Xem đầy đủ lịch sử chuyển nhượng của tài sản</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Xem Tài liệu</label>
+                        <span>Truy cập tài liệu và hình ảnh được lưu trên IPFS</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="display: block; margin-top: 1.5rem;">
+                    <strong>Lưu ý:</strong><br>
+                    - Tất cả thông tin đều công khai và có thể xác minh<br>
+                    - Không cần kết nối ví để xem thông tin (chỉ đọc)<br>
+                    - Bạn có thể xem tài liệu trên IPFS thông qua link được cung cấp<br>
+                    - Lịch sử chuyển nhượng được lưu trữ vĩnh viễn trên blockchain
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Asset Management DApp</p>
+            <p>Dự án Blockchain - Trường Đại học Công nghệ Thông tin (UIT)</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3-provider.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ipfs-service.js"></script>
+    <script src="js/verify.js"></script>
+</body>
+</html>
+

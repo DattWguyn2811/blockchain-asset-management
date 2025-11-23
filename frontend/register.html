@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký Tài sản - Asset Management DApp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">🏠 AssetChain</a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="register.html" class="active">Đăng ký</a></li>
+                        <li><a href="verify.html">Xác minh</a></li>
+                        <li><a href="transfer.html">Chuyển nhượng</a></li>
+                    </ul>
+                </nav>
+                <div class="wallet-info">
+                    <span class="wallet-address"></span>
+                    <button id="connectWalletBtn" class="btn btn-primary connect-wallet-btn">Kết nối ví</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Alert Message -->
+            <div id="alert-message" class="alert"></div>
+            
+            <!-- Loading Spinner -->
+            <div id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Đang xử lý...</p>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>🆕 Đăng ký Tài sản Mới</h1>
+                <p>Đăng ký tài sản cá nhân lên blockchain với thông tin chi tiết và tài liệu đính kèm</p>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="card">
+                <h2>📝 Thông tin Tài sản</h2>
+                <form id="registerForm">
+                    <!-- Asset ID -->
+                    <div class="form-group">
+                        <label for="assetId">
+                            ID Tài sản <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            id="assetId" 
+                            class="form-control" 
+                            placeholder="Đang tải..."
+                            required
+                            min="1"
+                            readonly
+                        >
+                        <small class="form-help" id="assetIdHelp">
+                            🔄 Đang tải ID tiếp theo từ blockchain...
+                        </small>
+                    </div>
+
+                    <!-- Asset Name -->
+                    <div class="form-group">
+                        <label for="name">
+                            Tên Tài sản <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            class="form-control" 
+                            placeholder="VD: Xe Honda City 2023, Căn hộ Vinhomes..."
+                            required
+                        >
+                    </div>
+
+                    <!-- Asset Type -->
+                    <div class="form-group">
+                        <label for="assetType">
+                            Loại Tài sản <span class="required">*</span>
+                        </label>
+                        <select id="assetType" class="form-control" required>
+                            <option value="">-- Chọn loại tài sản --</option>
+                            <option value="Vehicle">Phương tiện (Xe máy, Ô tô...)</option>
+                            <option value="Real Estate">Bất động sản (Nhà, Đất...)</option>
+                            <option value="Electronics">Điện tử (Laptop, Điện thoại...)</option>
+                            <option value="Jewelry">Trang sức</option>
+                            <option value="Art">Nghệ thuật</option>
+                            <option value="Document">Tài liệu quan trọng</option>
+                            <option value="Other">Khác</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Mô tả Chi tiết</label>
+                        <textarea 
+                            id="description" 
+                            class="form-control" 
+                            placeholder="Mô tả chi tiết về tài sản: đặc điểm, giá trị, tình trạng..."
+                        ></textarea>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="form-group">
+                        <label for="assetFile">
+                            Tài liệu / Hình ảnh
+                        </label>
+                        <input 
+                            type="file" 
+                            id="assetFile" 
+                            class="form-control"
+                            accept="image/*,.pdf,.doc,.docx"
+                        >
+                        <small class="form-help">
+                            Tải lên hình ảnh, PDF, hoặc tài liệu liên quan (Tối đa 10MB)
+                        </small>
+                        <div id="fileInfo" style="display: none; margin-top: 0.5rem;"></div>
+                    </div>
+
+                    <!-- File Preview -->
+                    <div id="filePreview" class="file-preview"></div>
+
+                    <!-- Submit Button -->
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            🚀 Đăng ký Tài sản
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Registration Result -->
+            <div id="registrationResult"></div>
+
+            <!-- Instructions -->
+            <div class="card">
+                <h2>📌 Hướng dẫn</h2>
+                <ol style="line-height: 2; padding-left: 1.5rem;">
+                    <li>Kết nối ví MetaMask của bạn</li>
+                    <li>Chọn một ID duy nhất cho tài sản (số nguyên dương)</li>
+                    <li>Điền đầy đủ thông tin tài sản</li>
+                    <li>Tải lên hình ảnh hoặc tài liệu liên quan (tùy chọn)</li>
+                    <li>Nhấn "Đăng ký Tài sản" và xác nhận transaction trong MetaMask</li>
+                    <li>Chờ transaction được confirm trên blockchain</li>
+                </ol>
+                
+                <div class="alert alert-info" style="display: block; margin-top: 1rem;">
+                    <strong>💡 Lưu ý:</strong><br>
+                    - Bạn cần có đủ ETH trong ví để trả gas fee<br>
+                    - Tài liệu sẽ được upload lên IPFS (lưu trữ phi tập trung)<br>
+                    - Sau khi đăng ký, bạn sẽ là chủ sở hữu duy nhất của tài sản này<br>
+                    - Lưu lại Asset ID để tra cứu sau này
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Asset Management DApp</p>
+            <p>Dự án Blockchain - Trường Đại học Công nghệ Thông tin (UIT)</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3-provider.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ipfs-service.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>
+
